@@ -76,6 +76,7 @@ class Textnormalization:
                 self.data=''.join(
                     [stemmer.stem(token)for token in self.data.split()]
                 ) 
+                
             elif option ==2 :
                 nlp = spacy.load('en_core_web_sm')
                 tokens = nlp(self.data)           
