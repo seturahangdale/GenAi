@@ -68,3 +68,20 @@ class Textnormalization:
                 raise ValueError("Invalid choice.")
         except Exception as e:
             print(e)
+        from nltk.stem import SnowballStemmer
+        try: 
+            option=int('''1)Stemming\n2)Lemmetization''')
+            if option ==1:
+                stemmer = SnowballStemmer('english')
+                self.data=''.join(
+                    [stemmer.stem(token)for token in self.data.split()]
+                ) 
+            elif option ==2 :
+                nlp = spacy.load('en_core_web_sm')
+                tokens = nlp(self.data)           
+                tokens =[tokens.lemma_for token in tokens]
+                self.data =''.join(tokens)
+            else:
+                raise ValueError('invalid option')  
+        except Exception as e:
+            print(f'Error:{e}')      
